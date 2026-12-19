@@ -8,14 +8,13 @@ nav_order: 2
 ---
 
 ### 2024
-- Invited talk titled ``[Addressing the Data and Modeling Challenges in NLG for Indian Languages](https://docs.google.com/presentation/d/1ER49JFjNR0Oz87qmnMW_Z0647fiOFZbY1Wxy9I7rOC8/edit)'' in MSR, India.
+- Invited talk titled "[Addressing the Data and Modeling Challenges in NLG for Indian Languages](https://docs.google.com/presentation/d/1ER49JFjNR0Oz87qmnMW_Z0647fiOFZbY1Wxy9I7rOC8/edit)" in MSR, India.
 
 ### 2023
 
-- Invited talk titled ``[Advances in Indic Natural Language Generation](https://docs.google.com/presentation/d/1tG3qeKjXhdivZNJ3EJCfkdWWMH_JZCn1-VcCNO-ZKzU/edit?usp=sharing)'' in the OdiaGenAI workshop
-- Guest lecture titled ``[Multilingual Neural Machine Translation](https://docs.google.com/presentation/d/1pJFJ78T4542pjM3hZC48TNC3mkoIwcQcM5LXDBBBk6U/edit?usp=sharing)'' in the NLP course taught in MBZUAI by Prof. Thamar Solrio and Prof. Alham Fikri
-- Tutorial on "[Developing State-Of-The-Art Massively Multilingual Machine Translation Systems for Related Languages
-](https://www.youtube.com/watch?v=bkmrlcWvBQM)" ([slides](https://docs.google.com/presentation/d/1BW9N9Fi8X9QQYB_DmyjHm2w-0idKlfuydH3eswgpIqs/edit?usp=sharing)) at AACL-IJCNLP 2023
+- Invited talk titled "[Advances in Indic Natural Language Generation](https://docs.google.com/presentation/d/1tG3qeKjXhdivZNJ3EJCfkdWWMH_JZCn1-VcCNO-ZKzU/edit?usp=sharing)" in the OdiaGenAI workshop
+- Guest lecture titled "[Multilingual Neural Machine Translation](https://docs.google.com/presentation/d/1pJFJ78T4542pjM3hZC48TNC3mkoIwcQcM5LXDBBBk6U/edit?usp=sharing)" in the NLP course taught in MBZUAI by Prof. Thamar Solorio and Prof. Alham Fikri
+- Tutorial on "[Developing State-Of-The-Art Massively Multilingual Machine Translation Systems for Related Languages](https://www.youtube.com/watch?v=bkmrlcWvBQM)" ([slides](https://docs.google.com/presentation/d/1BW9N9Fi8X9QQYB_DmyjHm2w-0idKlfuydH3eswgpIqs/edit?usp=sharing)) at AACL-IJCNLP 2023
 
 ### 2022
 

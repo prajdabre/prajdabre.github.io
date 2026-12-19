@@ -3,5 +3,5 @@ layout: cv
 permalink: /cv/cv.pdf
 title: cv
 nav: true
-nav_order: 5
+nav_order: 6
 ---

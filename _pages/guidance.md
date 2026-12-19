@@ -15,9 +15,9 @@ I am thankful and grateful to a lot of students who consider me worthy of mentor
 - Zhuoyuan Mao, Kyoto University (2022-2024)
 - Poulami Ghosh, IIT Bombay (2023-)
 - Sravanti Settaluri, IIT Bombay (2023-)
-- Zhishen Yang, Tokyo Insitiute of Technology (2022-2023; during internship)
+- Zhishen Yang, Tokyo Institute of Technology (2022-2023; during internship)
 - Dominik Machacek, Charles University (2022-2023; during internship)
-- Francois Meyer, Cape Town University (2023; during internship)
+- Francois Meyer, University of Cape Town (2023; during internship)
 
 ### Masters Students
 - Haiyue Song, Kyoto University (2019-2020; during internship)

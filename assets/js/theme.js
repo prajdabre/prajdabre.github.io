@@ -1,64 +1,93 @@
 // Has to be in the head tag, otherwise a flicker effect will occur.
 
-let toggleTheme = (theme) => {
-  if (theme == "dark") {
-    setTheme("light");
-  } else {
-    setTheme("dark");
-  }
-}
+let getCurrentTheme = () => {
+  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+};
 
+let toggleTheme = () => {
+  let nextTheme = getCurrentTheme() === "dark" ? "light" : "dark";
+  setTheme(nextTheme, true);
+};
 
-let setTheme = (theme) =>  {
-  transTheme();
-  setHighlight(theme);
+let updateThemeColorMeta = (theme) => {
+  let meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    meta.setAttribute("content", theme === "dark" ? "#0B1120" : "#FAFAFC");
+  }
+};
 
-  if (theme) {
-    document.documentElement.setAttribute("data-theme", theme);
+let updateToggleLabel = (theme) => {
+  let btn = document.getElementById("light-toggle");
+  if (!btn) return;
+  let label = theme === "dark" ? "Switch to light mode" : "Switch to night mode";
+  btn.setAttribute("title", label);
+  btn.setAttribute("aria-label", label);
+  btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+};
+
+let setTheme = (theme, animate = false) => {
+  let resolved = theme === "dark" ? "dark" : "light";
+
+  if (animate) {
+    transTheme();
   }
-  else {
-    document.documentElement.removeAttribute("data-theme");
+  setHighlight(resolved);
+
+  document.documentElement.setAttribute("data-theme", resolved);
+  updateThemeColorMeta(resolved);
+  updateToggleLabel(resolved);
+
+  try {
+    localStorage.setItem("theme", resolved);
+  } catch (e) {
+    // Ignore storage errors (e.g. private browsing)
   }
-  localStorage.setItem("theme", theme);
-  
+
   // Updates the background of medium-zoom overlay.
-  if (typeof medium_zoom !== 'undefined') {
+  if (typeof medium_zoom !== "undefined") {
     medium_zoom.update({
-      background: getComputedStyle(document.documentElement)
-          .getPropertyValue('--global-bg-color') + 'ee',  // + 'ee' for trasparency.
-    })
+      background:
+        getComputedStyle(document.documentElement).getPropertyValue("--global-bg-color") + "ee",
+    });
   }
 };
 
 let setHighlight = (theme) => {
-  if (theme == "dark") {
-    document.getElementById("highlight_theme_light").media = "none";
-    document.getElementById("highlight_theme_dark").media = "";
-  } else {
-    document.getElementById("highlight_theme_dark").media = "none";
-    document.getElementById("highlight_theme_light").media = "";
-  }
-}
+  let lightEl = document.getElementById("highlight_theme_light");
+  let darkEl = document.getElementById("highlight_theme_dark");
+  if (!lightEl || !darkEl) return;
 
+  if (theme === "dark") {
+    lightEl.media = "none";
+    darkEl.media = "";
+  } else {
+    darkEl.media = "none";
+    lightEl.media = "";
+  }
+};
 
 let transTheme = () => {
   document.documentElement.classList.add("transition");
   window.setTimeout(() => {
     document.documentElement.classList.remove("transition");
-  }, 500)
-}
+  }, 320);
+};
 
-
-let initTheme = (theme) => {
-  if (theme == null || theme == 'null') {
-    const userPref = window.matchMedia;
-    if (userPref && userPref('(prefers-color-scheme: dark)').matches) {
-        theme = 'dark';
-    }
+let initTheme = () => {
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem("theme");
+  } catch (e) {
+    savedTheme = null;
   }
-  
-  setTheme(theme);
-}
 
+  if (savedTheme !== "dark" && savedTheme !== "light") {
+    const prefersDark =
+      window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    savedTheme = prefersDark ? "dark" : "light";
+  }
 
-initTheme(localStorage.getItem("theme"));
+  setTheme(savedTheme, false);
+};
+
+initTheme();

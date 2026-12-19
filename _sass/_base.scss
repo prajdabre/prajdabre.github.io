@@ -23,9 +23,11 @@ table {
 
 a, table.table a {
   color: var(--global-theme-color);
+  transition: color 0.15s ease;
   &:hover {
-    color: var(--global-theme-color);
+    color: var(--global-hover-color);
     text-decoration: underline;
+    text-underline-offset: 3px;
   }
   &:hover:after :not(.nav-item.dropdown) {
     width: 100%;
@@ -134,12 +136,18 @@ blockquote {
 .navbar {
   box-shadow: none;
   border-bottom: 1px solid var(--global-divider-color);
-  background-color: var(--global-bg-color);
-  opacity: 0.95;
+  background-color: var(--global-navbar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 .navbar .dropdown-menu {
-  background-color: var(--global-bg-color);
+  background-color: var(--global-card-bg-color);
   border: 1px solid var(--global-divider-color);
+  box-shadow: var(--global-shadow-md);
+  border-radius: 10px;
   a:not(.active) {
     color: var(--global-text-color);
   }
@@ -154,7 +162,7 @@ blockquote {
   color: var(--global-text-color);
     &:hover {
       color: var(--global-hover-color);
-      background-color: var(--global-bg-color);
+      background-color: var(--global-theme-color-soft);
     }
 }
 .navbar.navbar-light {
@@ -164,19 +172,33 @@ blockquote {
     }
   }
   .navbar-brand {
-    color: var(--global-text-color);
-  }
-  .navbar-nav .nav-item .nav-link {
-    // statically hard-coded for now to have consistent font size across pages
-    font-size: 16px;
+    font-family: $font-display;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
     color: var(--global-text-color);
     &:hover {
-      color: var(--global-hover-color);
+      color: var(--global-theme-color);
+    }
+  }
+  .navbar-nav {
+    align-items: center;
+  }
+  .navbar-nav .nav-item .nav-link {
+    font-family: $font-display;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--global-text-color-light);
+    padding: 0.45rem 0.65rem;
+    border-radius: 8px;
+    transition: color 0.18s ease, background-color 0.18s ease;
+    &:hover {
+      color: var(--global-text-color);
+      background-color: var(--global-theme-color-soft);
     }
   }
   .navbar-nav .nav-item.active>.nav-link {
-      background-color: inherit;
-      font-weight: bolder;
+      background-color: var(--global-theme-color-soft);
+      font-weight: 600;
       color: var(--global-theme-color);
       &:hover {
         color: var(--global-hover-color);
@@ -185,11 +207,12 @@ blockquote {
   .navbar-brand.social {
     padding-bottom: 0;
     padding-top: 0;
-    font-size: 1.7rem;
+    font-size: 1.35rem;
     a {
+      margin-right: 0.4rem;
       i::before {
-        color: var(--global-text-color);
-        transition-property: all 0.2s ease-in-out;
+        color: var(--global-text-color-light);
+        transition: color 0.2s ease-in-out;
       }
       &:hover {
         i::before {
@@ -235,13 +258,34 @@ blockquote {
   }
 }
 
+.toggle-container {
+  display: flex;
+  align-items: center;
+  margin-left: 0.45rem;
+}
+
 #light-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
   padding: 0;
-  border: 0;
-  background-color: inherit;
-  color: var(--global-text-color);
+  border-radius: 999px;
+  border: 1px solid var(--global-toggle-border);
+  background-color: var(--global-toggle-bg);
+  color: var(--global-theme-color);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   &:hover {
     color: var(--global-hover-color);
+    border-color: var(--global-theme-color);
+    transform: rotate(12deg) scale(1.05);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
   }
 }
 
@@ -249,14 +293,34 @@ blockquote {
 
 .social {
   text-align: center;
+  margin-top: 1.5rem;
   .contact-icons {
-    font-size: 3rem;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    font-size: 1.5rem;
     a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: var(--global-card-bg-color);
+      border: 1px solid var(--global-divider-color);
+      box-shadow: var(--global-shadow-sm);
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       i::before {
         color: var(--global-text-color);
-        transition-property: all 0.2s ease-in-out;
+        transition: color 0.2s ease-in-out;
       }
       &:hover {
+        transform: translateY(-3px);
+        border-color: var(--global-theme-color);
+        box-shadow: var(--global-shadow-md);
+        text-decoration: none;
         i::before {
           color: var(--global-theme-color);
         }
@@ -264,7 +328,9 @@ blockquote {
     }
   }
   .contact-note {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
+    color: var(--global-text-color-light);
+    margin-top: 0.85rem;
   }
 }
 
@@ -272,7 +338,10 @@ blockquote {
 // Footer
 footer.fixed-bottom {
   background-color: var(--global-footer-bg-color);
-  font-size: 0.75rem;
+  border-top: 1px solid var(--global-divider-color);
+  font-size: 0.78rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   .container {
     color: var(--global-footer-text-color);
     padding-top: 9px;
@@ -481,11 +550,14 @@ footer.sticky-bottom {
     }
   }
   h2.year {
-    color: var(--global-divider-color);
+    font-family: $font-mono;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--global-year-color);
     border-top: 1px solid var(--global-divider-color);
     padding-top: 1rem;
     margin-top: 2rem;
-    margin-bottom: -2rem;
+    margin-bottom: -1.5rem;
     text-align: right;
   }
   ol.bibliography {
@@ -546,16 +618,24 @@ footer.sticky-bottom {
         }
       }
       .links {
+        margin-top: 0.35rem;
         a.btn {
+          font-family: $font-mono;
+          font-size: 0.74rem;
+          font-weight: 500;
           color: var(--global-text-color);
-          border: 1px solid var(--global-text-color);
-          padding-left: 1rem;
-          padding-right: 1rem;
-          padding-top: 0.25rem;
-          padding-bottom: 0.25rem;
+          background-color: var(--global-badge-bg);
+          border: 1px solid var(--global-divider-color);
+          border-radius: 999px;
+          padding: 0.22rem 0.75rem;
+          margin-right: 0.25rem;
+          margin-bottom: 0.25rem;
+          text-transform: none;
+          transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
           &:hover {
             color: var(--global-theme-color);
             border-color: var(--global-theme-color);
+            background-color: var(--global-theme-color-soft);
           }
         }
       }
@@ -632,7 +712,7 @@ html.transition,
 html.transition *,
 html.transition *:before,
 html.transition *:after {
-  transition: all 750ms !important;
+  transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease, box-shadow 280ms ease !important;
   transition-delay: 0 !important;
 }
 

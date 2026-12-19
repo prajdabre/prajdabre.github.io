@@ -8,7 +8,7 @@ layout: default
           <h1 class="post-title">
            {% if site.title == "blank" -%}<span>{{ site.first_name }}</span> {{ site.middle_name }} {{ site.last_name }}{%- else -%}{{ site.title }}{%- endif %}
           </h1>
-          <p class="desc">{{ page.subtitle }}</p>
+          <div class="desc">{{ page.subtitle }}</div>
         </header>
 
         <article>
@@ -40,9 +40,9 @@ layout: default
             {{ content }}
           </div>
           
+          {% if page.news and site.news.size > 0 -%}
           <hr>
 
-          {% if page.news -%}
           <!-- News -->
           {%- include news.html %}
           {%- endif %}

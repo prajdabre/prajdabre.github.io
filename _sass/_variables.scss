@@ -5,34 +5,39 @@
 
 
 // Colors
-$red-color:           #FF3636 !default;
-$red-color-dark:      #B71C1C !default;
-$orange-color:        #F29105 !default;
-$blue-color:          #0076df !default;
-$blue-color-dark:     #00369f !default;
-$cyan-color:          #2698BA !default;
-$light-cyan-color:    lighten($cyan-color, 25%);
-$green-color:         #00ab37 !default;
-$green-color-lime:    #B7D12A !default;
-$green-color-dark:    #009f06 !default;
-$green-color-light:   #ddffdd !default;
-$green-color-bright:  #11D68B !default;
-$purple-color:        #003bde !default;
-$light-purple-color:  lighten($purple-color, 25%);
-$pink-color:          #f92080 !default;
-$pink-color-light:    #ffdddd !default;
-$yellow-color:        #efcc00 !default;
+$red-color:           #EF4444 !default;
+$red-color-dark:      #B91C1C !default;
+$orange-color:        #F59E0B !default;
+$blue-color:          #2563EB !default;
+$blue-color-dark:     #1D4ED8 !default;
+$cyan-color:          #0891B2 !default;
+$light-cyan-color:    #67E8F9 !default;
+$green-color:         #10B981 !default;
+$green-color-lime:    #84CC16 !default;
+$green-color-dark:    #059669 !default;
+$green-color-light:   #D1FAE5 !default;
+$green-color-bright:  #34D399 !default;
+$purple-color:        #1D4ED8 !default; // Primary cobalt accent (light mode)
+$light-purple-color:  #60A5FA !default; // Primary sky-cobalt accent (dark mode)
+$pink-color:          #EC4899 !default;
+$pink-color-light:    #FCE7F3 !default;
+$yellow-color:        #EAB308 !default;
 
-$grey-color:          #828282 !default;
-$grey-color-light:    lighten($grey-color, 40%);
-$grey-color-dark:     #1C1C1D;
-$grey-900:            #212529;
+$grey-color:          #52525B !default;
+$grey-color-light:    #CBD5E1 !default;
+$grey-color-dark:     #0B1120 !default; // Deep midnight slate (dark canvas)
+$grey-900:            #131C31 !default; // Elevated slate card surface (dark)
 
-$white-color: #ffffff !default;
-$black-color: #000000 !default;
+$white-color: #FFFFFF !default;
+$black-color: #18181B !default;
 
 
 // Theme colors
 
-$code-bg-color-light:     rgba($purple-color, 0.05);
-$code-bg-color-dark:      #2c3237 !default;
+$code-bg-color-light:     rgba($blue-color-dark, 0.07);
+$code-bg-color-dark:      #1E293B !default;
+
+// Typography
+$font-sans:     'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$font-display:  'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-mono:     'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
