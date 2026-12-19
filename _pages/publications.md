@@ -15,12 +15,12 @@ An up-to-date list is available on [Google Scholar](https://scholar.google.com/c
   id="rg-root"
   class="rg-card"
   data-graph-url="{{ '/assets/data/research_graph.json' | relative_url }}"
-  aria-label="Interactive research keyword graph"
+  aria-label="Interactive research keyword map"
 >
   <div class="rg-header">
     <div class="rg-title-group">
       <h2 class="rg-title">Research Map</h2>
-      <span id="rg-status" class="rg-status">Loading graph...</span>
+      <span id="rg-status" class="rg-status">Loading map...</span>
     </div>
     <div class="rg-controls">
       <button type="button" id="rg-toggle-papers" class="rg-ctrl-btn active" aria-pressed="true" title="Show/hide publications">
@@ -32,28 +32,28 @@ An up-to-date list is available on [Google Scholar](https://scholar.google.com/c
       <button type="button" id="rg-toggle-recent" class="rg-ctrl-btn" aria-pressed="false" title="Show only 2024–2026 items">
         2024–2026
       </button>
-      <button type="button" id="rg-expand-all" class="rg-ctrl-btn">Expand All</button>
-      <button type="button" id="rg-reset" class="rg-ctrl-btn" title="Reset graph and view">Reset</button>
+      <button type="button" id="rg-reset" class="rg-ctrl-btn" title="Reset map and view">Reset</button>
     </div>
   </div>
 
   <div id="rg-canvas-wrap" class="rg-canvas-wrap">
-    <canvas id="rg-canvas" role="img" aria-label="Interactive animated graph of research keywords linked to publications and talks"></canvas>
+    <canvas id="rg-canvas" role="img" aria-label="Interactive research keyword constellation linked to publications and talks"></canvas>
     <div id="rg-tooltip" class="rg-tooltip" hidden></div>
     <div class="rg-canvas-actions">
-      <button type="button" id="rg-zoom-in" class="rg-icon-btn" title="Zoom in" aria-label="Zoom in">+</button>
       <button type="button" id="rg-zoom-out" class="rg-icon-btn" title="Zoom out" aria-label="Zoom out">&minus;</button>
-      <button type="button" id="rg-toggle-tall" class="rg-icon-btn rg-tall-btn" aria-pressed="false">Taller</button>
+      <span id="rg-zoom-level" class="rg-zoom-level">100%</span>
+      <button type="button" id="rg-zoom-in" class="rg-icon-btn" title="Zoom in" aria-label="Zoom in">+</button>
     </div>
-    <div class="rg-canvas-hint">Drag nodes · Drag canvas to pan · Ctrl/Cmd+scroll to zoom</div>
   </div>
 
   <div id="rg-detail" class="rg-detail" hidden aria-live="polite"></div>
 
-  <details class="rg-chips-details">
-    <summary class="rg-chips-summary">Browse / toggle research keywords</summary>
-    <div id="rg-keyword-chips" class="rg-chips-wrap"></div>
-  </details>
+  <div id="rg-item-panel" class="rg-item-panel" hidden></div>
+
+  <div class="rg-chips-bar">
+    <div id="rg-keyword-chips" class="rg-chips-wrap" role="group" aria-label="Select research areas"></div>
+    <div class="rg-hint-row">Click any keyword bubble or chip to expand its papers &amp; talks · Select 2+ to highlight shared work · Drag to pan · Ctrl/Cmd+scroll to zoom</div>
+  </div>
 </section>
 
 <script defer src="{{ '/assets/js/research_graph.js' | relative_url }}"></script>
