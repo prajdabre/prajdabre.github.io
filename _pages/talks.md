@@ -7,6 +7,9 @@ nav: true
 nav_order: 2
 ---
 
+### 2025
+- Tutorial on "[Data and Model Centric Approaches for Expansion of Large Language Models to New Languages](https://aclanthology.org/2025.emnlp-tutorials.5/)" at EMNLP 2025.
+
 ### 2024
 - Invited talk titled "[Addressing the Data and Modeling Challenges in NLG for Indian Languages](https://docs.google.com/presentation/d/1ER49JFjNR0Oz87qmnMW_Z0647fiOFZbY1Wxy9I7rOC8/edit)" in MSR, India.
 

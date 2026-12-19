@@ -34,7 +34,24 @@ I have recently started consulting in my free time so please contact me on my pe
 
 <h2 class="section-heading">News</h2>
 
-##### 2025 (To be updated. See google scholar for up to date publication list)
+##### 2026
+- **November** - [IndicIFEval](https://aclanthology.org/2026.aacl-long.130/) and [Video-guided Machine Translation for Indic Languages](https://aclanthology.org/2026.aacl-long.57/) published at IJCNLP-AACL 2026.
+- **October** - Preprint of [Learning to Read Braille (BrailleBench)](https://arxiv.org/abs/2610.36195), benchmarking and improving Braille recognition in VLMs.
+- **October** - Published findings for the [Second Shared Task for Creole Language Machine Translation at WMT 2026](https://aclanthology.org/2026.wmt-main.56/).
+- **July** - [Scripts Through Time: A Survey of the Evolving Role of Transliteration in NLP](https://aclanthology.org/2026.findings-acl.1176/) published in Findings of ACL 2026.
+- **March** - Preprint of [Top-b](https://arxiv.org/abs/2603.14567), an entropy-regulated adaptive decoding strategy for autoregressive language models.
+- **March** - [The Reasoning Lingua Franca](https://aclanthology.org/2026.eacl-short.25/) (EACL 2026 Short Papers) and [RiddleBench](https://aclanthology.org/2026.findings-eacl.228/) (Findings of EACL 2026) published.
+
+##### 2025
+- **December** - Preprint of [PrahokBART](https://arxiv.org/abs/2512.13552) for Khmer NLG; [PRALEKHA](https://aclanthology.org/2025.ijcnlp-long.37/), [Multilingual Iterative Model Pruning](https://aclanthology.org/2025.ijcnlp-long.32/), and [Mark My Words (Cadence)](https://aclanthology.org/2025.findings-ijcnlp.110/) published at IJCNLP-AACL 2025, and [CycleDistill](https://aclanthology.org/2025.wat-1.7/) at WAT 2025.
+- **November** - Presented our EMNLP 2025 tutorial on [Data and Model Centric Approaches for Expansion of LLMs to New Languages](https://aclanthology.org/2025.emnlp-tutorials.5/); [CaMMT](https://aclanthology.org/2025.findings-emnlp.1220/) published in Findings of EMNLP 2025, and [Creole MT Shared Task findings](https://aclanthology.org/2025.wmt-1.28/) published at WMT 2025.
+- **October** - [TikZero](https://arxiv.org/abs/2503.11509) (zero-shot graphics program synthesis) published at ICCV 2025.
+- **August** - Preprint of [When Alignment Hurts](https://arxiv.org/abs/2508.12803), exploring decoupling representational spaces in multilingual models.
+- **July** - 4 papers at ACL 2025: [BhasaAnuvaad](https://aclanthology.org/2025.acl-long.1582/), [CIA](https://aclanthology.org/2025.acl-long.1419/), [Limited-Resource Adapters](https://aclanthology.org/2025.acl-short.19/), and [RomanLens](https://aclanthology.org/2025.findings-acl.1354/).
+- **June** - Preprint of [IndicRAGSuite](https://arxiv.org/abs/2506.01615) released; *BYTF* and *QE/Post-Editing for Indic Languages* presented at MT Summit XX.
+- **April** - [WorldCuisines](https://aclanthology.org/2025.naacl-long.167/) (NAACL 2025) and [Linguistically Grounded Perturbations for Indic Languages](https://aclanthology.org/2025.findings-naacl.468/) (Findings of NAACL 2025) published.
+- **March** - Preprint of [IteRABRe](https://arxiv.org/abs/2503.06291) on iterative block pruning for LLMs.
+- **February** - Our [survey on NLP for dialects](https://doi.org/10.1145/3712060) published in ACM Computing Surveys.
 
 ##### 2024
 - **November** - Preprints of [BhasaAnuvaad](https://arxiv.org/abs/2411.04699), a speech translation dataset, and [Pralekha](https://arxiv.org/abs/2411.19096), a parallel document evaluation dataset are public.
