@@ -217,8 +217,8 @@
       const cols = width < 520 ? 3 : 4;
       const rows = Math.ceil(n / cols);
       const padX = width < 520 ? 58 : 96;
-      const padTop = 50;
-      const padBottom = 64;
+      const padTop = 76;
+      const padBottom = 56;
       const usableW = Math.max(180, width - padX * 2);
       const usableH = Math.max(180, height - padTop - padBottom);
       const stepX = cols > 1 ? usableW / (cols - 1) : 0;
@@ -360,15 +360,17 @@
           });
           // Fan outward away from the center
           const outAngle = Math.atan2(h.ty, h.tx);
-          const baseR = hubRadius(h) + 28;
-          const spreadArc = sCount === 2 ? Math.PI * 1.25 : Math.PI * 0.95;
+          const baseR = hubRadius(h) + 26;
+          const spreadArc = sCount === 2 ? Math.PI * 1.2 : Math.PI * 0.95;
+          const ringStep = members.length > 45 ? 12.5 : 16;
+          const density = members.length > 45 ? 2.4 : 1.6;
           members.forEach(function (node, idx) {
-            const ring = Math.floor(Math.sqrt(idx * 1.6));
+            const ring = Math.floor(Math.sqrt(idx * density));
             const frac = members.length === 1 ? 0 : ((idx * 2.399963) % spreadArc) - spreadArc / 2;
             const theta = (sCount === 2 && h.tx === 0 ? 0 : outAngle) + frac;
-            const r = baseR + ring * 18;
+            const r = baseR + ring * ringStep;
             node.tx = h.tx + Math.cos(theta) * r;
-            node.ty = h.ty + Math.sin(theta) * r * 0.9;
+            node.ty = h.ty + Math.sin(theta) * r * 0.85;
           });
         });
 
@@ -422,11 +424,11 @@
       if (!isFinite(minX)) return;
       const bw = Math.max(180, maxX - minX);
       const bh = Math.max(180, maxY - minY);
-      const pad = 1.14;
+      const pad = 1.22;
       const z = Math.min(width / (bw * pad), height / (bh * pad));
       targetCamX = (minX + maxX) / 2;
       targetCamY = (minY + maxY) / 2;
-      targetCamZoom = Math.max(0.55, Math.min(1.18, z));
+      targetCamZoom = Math.max(0.38, Math.min(1.18, z));
       updateZoomLabel(targetCamZoom);
     }
 

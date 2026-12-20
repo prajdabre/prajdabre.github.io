@@ -217,7 +217,14 @@ def parse_papers() -> list[dict]:
         title = clean_tex(extract_field(e, "title"))
         author_raw = clean_tex(extract_field(e, "author"))
         # Shorten long author lists nicely for card display
-        authors_list = [a.strip() for a in author_raw.split(" and ") if a.strip()]
+        raw_authors = [a.strip() for a in author_raw.split(" and ") if a.strip()]
+        authors_list = []
+        for a in raw_authors:
+            if "," in a:
+                parts = [p.strip() for p in a.split(",", 1)]
+                authors_list.append(f"{parts[1]} {parts[0]}".strip())
+            else:
+                authors_list.append(a)
         if len(authors_list) > 5:
             authors_disp = ", ".join(authors_list[:5]) + f" +{len(authors_list) - 5} more"
         else:

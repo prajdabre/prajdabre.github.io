@@ -14,7 +14,7 @@ An up-to-date list is available on [Google Scholar](https://scholar.google.com/c
 <section
   id="rg-root"
   class="rg-card"
-  data-graph-url="{{ '/assets/data/research_graph.json' | relative_url }}"
+  data-graph-url="{{ '/assets/data/research_graph.json' | relative_url }}?v={{ site.time | date: '%s' }}"
   aria-label="Interactive research keyword map"
 >
   <div class="rg-header">
@@ -56,7 +56,7 @@ An up-to-date list is available on [Google Scholar](https://scholar.google.com/c
   </div>
 </section>
 
-<script defer src="{{ '/assets/js/research_graph.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/research_graph.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
 <div class="pub-controls" role="search" aria-label="Filter publications">
   <div class="pub-search-wrap">
@@ -104,4 +104,4 @@ An up-to-date list is available on [Google Scholar](https://scholar.google.com/c
 
 </div>
 
-<script defer src="{{ '/assets/js/publications_search.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/publications_search.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
